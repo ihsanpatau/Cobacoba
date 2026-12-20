@@ -113,17 +113,6 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);color:var(--cream
 .campus h3{color:var(--gold);font-size:22px;margin-bottom:6px}
 .campus p{opacity:.85;font-size:15.5px}
 
-/* ulasan */
-.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:34px}
-.rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-.stars{color:var(--gold);letter-spacing:2px;font-size:17px}
-.rev p{margin:10px 0 12px;font-size:15.5px}
-.rev small{color:var(--navy-70);font-size:13.5px}
-.empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:34px;color:var(--navy-70)}
-.rev-form{max-width:620px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
-.rev-form h3{font-size:21px;margin-bottom:4px}
-.rev-form .sub{font-size:14.5px;color:var(--navy-70);margin-bottom:18px}
-
 /* form */
 label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
 input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:16px;background:var(--cream);color:var(--navy)}
@@ -131,9 +120,22 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 textarea{min-height:100px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.row2{grid-template-columns:1fr}}
-.star-pick{display:flex;gap:6px;font-size:30px;cursor:pointer;color:var(--line);user-select:none}
-.star-pick span.on{color:var(--gold)}
 form .btn{width:100%;justify-content:center;margin-top:20px}
+
+/* contoh hasil */
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+@media(max-width:900px){.ex-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ex-grid{grid-template-columns:1fr}}
+.ex{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ex .thumb{background:#E8E2D6;aspect-ratio:16/11;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ex .thumb img{width:100%;height:100%;object-fit:contain}
+.ex .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.ex .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ex h3{font-size:19px;margin:4px 0 6px}
+.ex p{font-size:14.5px;color:var(--navy-70);flex:1;margin-bottom:14px}
+.ex .btn{justify-content:center;padding:12px 18px;font-size:15px}
+.ex-note{text-align:center;font-size:14px;color:var(--navy-70);margin-top:22px}
+.see{display:inline-block;margin-top:10px;font-size:14.5px;font-weight:600;color:var(--gold);text-align:center}
 
 /* order */
 .order{background:var(--navy);color:var(--cream)}
@@ -178,7 +180,7 @@ footer p{opacity:.7}
   <div class="wrap nav">
     <a href="#" class="brand"><img src="logo.png" alt="Logo">P Virtual Asisten</a>
     <nav class="nav-links">
-      <a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#jurusan">Jurusan</a><a href="#ulasan">Ulasan</a><a href="#faq">FAQ</a>
+      <a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#jurusan">Jurusan</a><a href="#contoh">Contoh Hasil</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-gold" href="#pesan">Pesan Sekarang</a>
   </div>
@@ -209,7 +211,7 @@ footer p{opacity:.7}
 </section>
 
 <div class="strip"><div class="wrap">
-  <span>✓ Semua Jurusan</span><span>✓ Semua Kampus</span><span>✓ Cek Turnitin</span><span>✓ Referensi Mendeley</span><span>✓ Privasi Aman</span><span>✓ Garansi 1 Bulan</span>
+  <span>✓ Semua Jurusan</span><span>✓ Semua Kampus</span><span>✓ Cek Turnitin</span><span>✓ Referensi Mendeley</span><span>✓ Privasi Aman</span><span>✓ Garansi 1 Bulan</span><span>✓ Contoh Hasil Bisa Dilihat</span>
 </div></div>
 
 <!-- LAYANAN -->
@@ -278,29 +280,17 @@ footer p{opacity:.7}
   </div>
 </section>
 
-<!-- ULASAN -->
-<section id="ulasan">
+
+<!-- CONTOH HASIL -->
+<section id="contoh" class="alt">
   <div class="wrap">
     <div class="center">
-      <div class="eyebrow">Ulasan Pelanggan</div>
-      <h2>Apa Kata Mereka</h2>
-      <p class="lead">Ulasan asli dari pelanggan kami. Sudah pernah order? Bagikan pengalaman Anda di bawah.</p>
+      <div class="eyebrow">Contoh Hasil Pengerjaan</div>
+      <h2>Lihat Dulu Kualitasnya Sebelum Order</h2>
+      <p class="lead">Format rapi sesuai kaidah penulisan ilmiah: daftar isi, daftar tabel, daftar gambar, sitasi, dan daftar pustaka lengkap. Ketuk untuk membuka file PDF-nya.</p>
     </div>
-    <div class="rev-grid" id="revs"></div>
-
-    <form class="rev-form" id="revForm">
-      <h3>Tulis Ulasan Anda</h3>
-      <p class="sub">Ulasan dikirim ke admin via WhatsApp, lalu ditampilkan di halaman ini.</p>
-      <label>Rating</label>
-      <div class="star-pick" id="starPick"><span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span></div>
-      <div class="row2">
-        <div><label for="rn">Nama (boleh inisial)</label><input id="rn" required placeholder="Misal: R. Putri"></div>
-        <div><label for="rj">Jurusan</label><input id="rj" placeholder="Misal: Akuntansi S1"></div>
-      </div>
-      <label for="rt">Ulasan</label>
-      <textarea id="rt" required placeholder="Ceritakan pengalaman Anda..."></textarea>
-      <button class="btn btn-navy" type="submit">Kirim Ulasan</button>
-    </form>
+    <div class="ex-grid" id="exGrid"></div>
+    <p class="ex-note">Nama, kampus, dan data pada contoh disamarkan untuk menjaga privasi klien.</p>
   </div>
 </section>
 
@@ -388,12 +378,12 @@ const ico = {
   plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'
 };
 const services = [
-  {n:'Skripsi, Tesis & Proposal', p:'149.000', i:'book', f:true, d:'Bab per bab atau lengkap: latar belakang, tinjauan pustaka, metode, olah data, hingga pembahasan. Termasuk revisi dosen.'},
-  {n:'Joki Tugas Kuliah', p:'35.000', i:'pen', d:'Makalah, esai, laporan praktikum, resume, review jurnal, dan tugas harian semua mata kuliah.'},
-  {n:'PowerPoint (PPT)', p:'35.000', i:'slide', d:'Slide seminar proposal, sidang skripsi/tesis, dan presentasi kelas yang rapi, ringkas, dan profesional.'},
-  {n:'Jurnal & Artikel Ilmiah', p:'50.000', i:'doc', d:'Penyusunan artikel dari skripsi/tesis, format template jurnal SINTA/OJS, dan perapihan referensi.'},
+  {n:'Skripsi, Tesis & Proposal', p:'149.000', i:'book', f:true, c:'contoh-proposal-skripsi.pdf', d:'Bab per bab atau lengkap: latar belakang, tinjauan pustaka, metode, olah data, hingga pembahasan. Termasuk revisi dosen.'},
+  {n:'Joki Tugas Kuliah', p:'35.000', i:'pen', c:'contoh-makalah.pdf', d:'Makalah, esai, laporan praktikum, resume, review jurnal, dan tugas harian semua mata kuliah.'},
+  {n:'PowerPoint (PPT)', p:'35.000', i:'slide', c:'contoh-ppt-sidang.pdf', d:'Slide seminar proposal, sidang skripsi/tesis, dan presentasi kelas yang rapi, ringkas, dan profesional.'},
+  {n:'Jurnal & Artikel Ilmiah', p:'50.000', i:'doc', c:'contoh-jurnal.pdf', d:'Penyusunan artikel dari skripsi/tesis, format template jurnal SINTA/OJS, dan perapihan referensi.'},
   {n:'Tugas Kantor', p:'50.000', i:'brief', d:'Laporan kerja, proposal kegiatan, notulen, surat resmi, olah data Excel, dan bahan presentasi kantor.'},
-  {n:'Joki Lainnya', p:'50.000', i:'plus', d:'Olah data SPSS, parafrase, cek Turnitin, CV, terjemahan, dan kebutuhan akademik lain. Tanyakan saja.'}
+  {n:'Joki Lainnya', p:'50.000', i:'plus', c:'contoh-analisis-data-spss.pdf', d:'Olah data SPSS, parafrase, cek Turnitin, CV, terjemahan, dan kebutuhan akademik lain. Tanyakan saja.'}
 ];
 document.getElementById('svc').innerHTML = services.map(s => `
   <div class="card${s.f?' featured':''}">
@@ -403,6 +393,23 @@ document.getElementById('svc').innerHTML = services.map(s => `
     <p class="desc">${s.d}</p>
     <div class="price">Mulai<b>Rp${s.p}</b></div>
     <a class="btn ${s.f?'btn-gold':'btn-navy'}" href="${waLink('Halo kak, saya mau pesan layanan: '+s.n+' (mulai Rp'+s.p+'). Bisa dibantu?')}" target="_blank" rel="noopener">Pesan Sekarang</a>
+    ${s.c?`<a class="see" href="${s.c}" target="_blank" rel="noopener">Lihat contoh hasil →</a>`:''}
+  </div>`).join('');
+
+/* ===== CONTOH HASIL ===== */
+const contoh = [
+  {t:'Proposal Skripsi', k:'S1 · Manajemen', f:'contoh-proposal-skripsi', d:'Bab I–III lengkap, halaman persetujuan, kata pengantar, daftar isi, daftar tabel, daftar gambar, kerangka pemikiran, kuesioner, dan daftar pustaka. 17 halaman.'},
+  {t:'Tesis', k:'S2 · Magister Manajemen', f:'contoh-tesis', d:'Pernyataan orisinalitas, abstrak dua bahasa, Bab I, model konseptual PLS-SEM, hipotesis, dan daftar pustaka. Cuplikan 12 halaman.'},
+  {t:'PPT Sidang Skripsi', k:'Presentasi 16:9', f:'contoh-ppt-sidang', d:'11 slide ringkas: latar belakang, kerangka pemikiran, metode, hasil uji, pembahasan, serta kesimpulan dan saran.'},
+  {t:'Analisis Data SPSS', k:'Olah Data', f:'contoh-analisis-data-spss', d:'Uji validitas, reliabilitas, asumsi klasik, regresi berganda, uji t, uji F, dan R², lengkap dengan interpretasi siap pakai untuk Bab IV.'},
+  {t:'Artikel Jurnal', k:'Format Jurnal', f:'contoh-jurnal', d:'Artikel dua kolom dari hasil skripsi: abstrak Indonesia–Inggris, metode, hasil dan pembahasan, kesimpulan, serta daftar pustaka.'},
+  {t:'Makalah', k:'Tugas Kuliah', f:'contoh-makalah', d:'Makalah kelompok lengkap: sampul, kata pengantar, daftar isi, daftar tabel, pembahasan, penutup, dan daftar pustaka.'}
+];
+document.getElementById('exGrid').innerHTML = contoh.map(c=>`
+  <div class="ex">
+    <a class="thumb" href="${c.f}.pdf" target="_blank" rel="noopener"><img src="${c.f}.jpg" alt="Contoh ${c.t}" loading="lazy"></a>
+    <div class="body"><span class="tag">${c.k}</span><h3>${c.t}</h3><p>${c.d}</p>
+    <a class="btn btn-navy" href="${c.f}.pdf" target="_blank" rel="noopener">Lihat Contoh (PDF)</a></div>
   </div>`).join('');
 document.getElementById('ol').innerHTML = services.map(s=>`<option>${s.n}</option>`).join('');
 
@@ -438,30 +445,6 @@ function renderFak(q=''){
 renderFak();
 document.getElementById('q').addEventListener('input',e=>renderFak(e.target.value));
 document.getElementById('jlist').innerHTML = Object.values(fakultas).flat().map(j=>`<option value="${j}">`).join('');
-
-/* ===== ULASAN =====
-   Tambahkan ulasan ASLI dari pelanggan di sini (dari WA/TikTok, dengan izin mereka).
-   Contoh format:
-   {nama:'R. Putri', jurusan:'Akuntansi S1', bintang:5, isi:'Cepat dan rapi, revisi dosen langsung dibantu.'},
-*/
-const ulasan = [
-];
-const revEl = document.getElementById('revs');
-revEl.innerHTML = ulasan.length
-  ? ulasan.map(u=>`<div class="rev"><div class="stars">${'★'.repeat(u.bintang)}${'☆'.repeat(5-u.bintang)}</div><p>“${u.isi}”</p><small><b>${u.nama}</b> · ${u.jurusan}</small></div>`).join('')
-  : '<div class="empty">Ulasan pelanggan akan tampil di sini. Jadilah yang pertama menulis ulasan.</div>';
-
-/* form ulasan -> WA */
-let rating = 5;
-const stars = document.querySelectorAll('#starPick span');
-const paint = () => stars.forEach(s=>s.classList.toggle('on', +s.dataset.v <= rating));
-stars.forEach(s=>s.addEventListener('click',()=>{rating=+s.dataset.v;paint();}));
-paint();
-document.getElementById('revForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const m = `ULASAN PELANGGAN\nRating: ${'★'.repeat(rating)} (${rating}/5)\nNama: ${rn.value}\nJurusan: ${rj.value||'-'}\nUlasan: ${rt.value}`;
-  window.open(waLink(m),'_blank');
-});
 
 /* form order -> WA */
 document.getElementById('orderForm').addEventListener('submit',e=>{
